@@ -279,10 +279,6 @@
             border-top: 1px solid rgba(176, 141, 87, 0.45); border-bottom: 1px solid rgba(176, 141, 87, 0.45); margin-bottom: 40px;
         }
 
-        /* Playlist Spotify */
-        .spotify-wrapper { width: 100%; margin: 20px 0 10px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(74,53,34,0.1); }
-        .spotify-wrapper iframe { display: block; width: 100%; border: 0; }
-
         /* Galería QR */
         .qr-code { width: 150px; height: 150px; margin: 25px 0; border: 2px solid var(--gold); padding: 5px; background: #fff; }
 
@@ -540,11 +536,8 @@
                     <a href="https://maps.app.goo.gl/mEQa3yGrkMZD9yYc8?g_st=iw" target="_blank" class="btn" style="width: 100%;"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
                 </div>
 
-                <!-- FOTOS 3 y 4 -->
-                <div style="display: flex; gap: 10px; width: 100%;">
-                    <img src="assets/3.jpg" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" style="flex:1; min-width:0; height: 190px;" alt="Momento 1">
-                    <img src="assets/4.jpg" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" style="flex:1; min-width:0; height: 190px;" alt="Momento 2">
-                </div>
+                <!-- FOTO 3 (ancho completo) -->
+                <img src="assets/3.jpg" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" style="width: 100%; height: 280px;" alt="Momento 1">
 
                 <!-- RECEPCIÓN -->
                 <div class="venue-card anim-el fade-in-up" style="transition-delay: 0.2s; margin-top: 25px;">
@@ -633,27 +626,12 @@
                     <img src="assets/10.jpg" class="clickable-photo" style="height:180px;" onclick="openLightbox(this.src)" alt="Historia">
                 </div>
 
-                <!-- ===== MESA DE REGALOS / LLUVIA DE SOBRES (PENDIENTE POR LA CLIENTA) — descomentar cuando lo envíe =====
+                <!-- MESA DE REGALOS -->
                 <h2 class="anim-el fade-in-up" style="font-size: 2.2rem; margin-top: 20px;">MESA DE REGALOS</h2>
                 <div class="divider anim-el fade-in-up"><i class="fa-solid fa-gift" style="font-size: 0.9rem;"></i></div>
-                <p class="anim-el fade-in-up" style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">El mejor regalo es su presencia, pero si desean tener un detalle adicional con nosotros:</p>
-                <div class="anim-el fade-in-up" style="display: flex; flex-direction: column; gap: 15px; width: 100%; align-items: center;">
-                    <a href="#" target="_blank" class="btn" style="width: 100%; padding: 18px;"><i class="fa-solid fa-gift"></i> Mesa de regalos (No. de evento)</a>
-                    <div class="btn" style="width: 100%; border: 1px solid var(--gold); background: transparent; color: var(--main-dark); cursor: default; padding: 18px;">
-                        <i class="fa-regular fa-envelope"></i> Lluvia de Sobres en el evento
-                    </div>
-                </div>
-                ===== FIN MESA DE REGALOS ===== -->
-
-                <!-- PLAYLIST COLABORATIVA SPOTIFY -->
-                <h2 class="anim-el fade-in-up" style="font-size: 2.2rem; margin-top: 30px;">NUESTRA PLAYLIST</h2>
-                <div class="divider anim-el fade-in-up"><i class="fa-brands fa-spotify" style="font-size: 0.9rem;"></i></div>
-                <p class="anim-el fade-in-up" style="font-size: 0.95rem; line-height: 1.6;">Ayúdanos a crear la música de nuestra fiesta. ¡Agrega esa canción que no puede faltar en la pista!</p>
-
-                <div class="spotify-wrapper anim-el fade-in-up">
-                    <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/playlist/3ITFmU22WvwniNWavD6Kzo?utm_source=generator&si=4d85ed67700f4ceb" height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                </div>
-                <a href="https://open.spotify.com/playlist/3ITFmU22WvwniNWavD6Kzo?si=9634d0e7390141ef&pt=8a71ac39abd3863e42b52534523d1806" target="_blank" class="btn btn-olive anim-el fade-in-up" style="width: 100%;"><i class="fa-solid fa-plus"></i> AGREGAR MI CANCIÓN</a>
+                <p class="anim-el fade-in-up" style="font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; font-style: italic;">Tu presencia es el regalo más valioso que podemos recibir. Si deseas tener un detalle con nosotros, hemos dejado una mesa de regalos como sugerencia.</p>
+                <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60089572" target="_blank" rel="noopener" class="btn anim-el fade-in-up" style="width: 100%; padding: 18px; margin-top: 0;"><i class="fa-solid fa-gift"></i> Ver mesa de regalos Liverpool</a>
+                <p class="anim-el fade-in-up" style="font-size: 0.85rem; line-height: 1.7; margin-top: 22px; color: var(--text-color); font-style: italic; padding: 0 5px;">Esta mesa es totalmente opcional. Lo que tú consideres posible y de corazón, ya sea un regalo de la mesa u otro detalle, será recibido con todo nuestro cariño y gratitud.</p>
 
                 <!-- GALERÍA EN VIVO -->
                 <h2 class="anim-el fade-in-up" style="font-size: 2.2rem; margin-top: 50px;">GALERÍA EN VIVO</h2>
@@ -819,13 +797,849 @@
             document.querySelectorAll('.anim-el').forEach(el => observer.observe(el));
 
             // =========================================================
-            // LISTA DE INVITADOS (agregar cuando la clienta la envíe)
+            // LISTA DE INVITADOS — pases nominales (101 familias / grupos)
             // Uso: index.html?id=1
             // =========================================================
             const listaInvitados = {
-                // "1": { inv: "Nombre Apellido", pases: 1, nombres: ["Nombre Apellido"] },
-                // "2": { inv: "Nombre 1 y Nombre 2", pases: 2, nombres: ["Nombre 1", "Nombre 2"] },
-            };
+                "1": {
+                                "inv": "Familia Silva Torres",
+                                "pases": 2,
+                                "nombres": [
+                                                "Javier Silva Guzmán",
+                                                "Alma Delia Torres Garcia"
+                                ]
+                },
+                "2": {
+                                "inv": "Familia Silva Madriz",
+                                "pases": 2,
+                                "nombres": [
+                                                "Javier Silva Torres",
+                                                "Rosa Madriz Macías"
+                                ]
+                },
+                "3": {
+                                "inv": "Familia Silva Cisneros",
+                                "pases": 2,
+                                "nombres": [
+                                                "Leonardo Daniel Silva Torres",
+                                                "Valesria Stephenia Cisneros Osorio"
+                                ]
+                },
+                "4": {
+                                "inv": "Familia Silva Arenas",
+                                "pases": 2,
+                                "nombres": [
+                                                "Carlos Alberto Silva Castillo",
+                                                "Roxana Paulette Arenas Flores"
+                                ]
+                },
+                "5": {
+                                "inv": "Familia Silva Navarro",
+                                "pases": 3,
+                                "nombres": [
+                                                "Hugo Alejandro Silva Castillo",
+                                                "Ana Claudia Navarro Benítez",
+                                                "Ana Ximena Silva Navarro"
+                                ]
+                },
+                "6": {
+                                "inv": "Familia Silva Solórzano",
+                                "pases": 4,
+                                "nombres": [
+                                                "Omar Javier Silva Castillo",
+                                                "Ma. del Refugio Solorzano Ramirez",
+                                                "Xavier Emiliano Silva Solorzano",
+                                                "Luis Bernardo Silva Solorzano"
+                                ]
+                },
+                "7": {
+                                "inv": "Familia Ávalos Rodríguez",
+                                "pases": 8,
+                                "nombres": [
+                                                "Maura Rodríguez Silva",
+                                                "Evangelina Ávalos Rodríguez",
+                                                "María Lourdes Ávalos Rodríguez",
+                                                "Diego Villa Ávalos",
+                                                "Valeria Gutiérrez Ascención",
+                                                "María del Rosario Ávalos Rodríguez",
+                                                "Marcela Ávalos Rodríguez",
+                                                "Amber Chávez Ávalos"
+                                ]
+                },
+                "8": {
+                                "inv": "Familia Sánchez Ávalos",
+                                "pases": 1,
+                                "nombres": [
+                                                "Por Definir"
+                                ]
+                },
+                "9": {
+                                "inv": "Grupo - Oscar Elpidio Sánchez",
+                                "pases": 3,
+                                "nombres": [
+                                                "Oscar Elpidio Sánchez",
+                                                "María Alejandra Ávalos Rodríguez",
+                                                "Maura Alejandra Sánchez Ávalos"
+                                ]
+                },
+                "10": {
+                                "inv": "Familia Ávalos Pérez",
+                                "pases": 2,
+                                "nombres": [
+                                                "José Ávalos Rodríguez",
+                                                "Adriana Guadalupe Pérez Aguilar"
+                                ]
+                },
+                "11": {
+                                "inv": "Familia Rentería Rodríguez",
+                                "pases": 4,
+                                "nombres": [
+                                                "Manuel Rentería",
+                                                "Martha Rodríguez Silva",
+                                                "Martha Patricia Rentería Rodríguez",
+                                                "Vivían Astrid Ávalos Rentería"
+                                ]
+                },
+                "12": {
+                                "inv": "Familia Rentería Rentería",
+                                "pases": 1,
+                                "nombres": [
+                                                "Por Definir"
+                                ]
+                },
+                "13": {
+                                "inv": "Grupo - Ana María Rentería Rodríguez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Ana María Rentería Rodríguez",
+                                                "Salvador Rentería"
+                                ]
+                },
+                "14": {
+                                "inv": "Individual - María de Jesús Jiménez Ávalos",
+                                "pases": 1,
+                                "nombres": [
+                                                "María de Jesús Jiménez Ávalos"
+                                ]
+                },
+                "15": {
+                                "inv": "Familia Ávalos Magaña",
+                                "pases": 2,
+                                "nombres": [
+                                                "Francisco Javier Ávalos Rodríguez",
+                                                "Gloria Magaña"
+                                ]
+                },
+                "16": {
+                                "inv": "Familia Sánchez Padilla",
+                                "pases": 3,
+                                "nombres": [
+                                                "José Luis Sánchez",
+                                                "María del Rocío Padilla Galindo",
+                                                "Maria Regina Sanchez Padilla"
+                                ]
+                },
+                "17": {
+                                "inv": "Familia Ortega Aviña",
+                                "pases": 2,
+                                "nombres": [
+                                                "José de Jesús Ortega Ortega",
+                                                "Fabiola Noemí Aviña Mariscal"
+                                ]
+                },
+                "18": {
+                                "inv": "Familia Reynoso Enríquez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Gustavo Reynoso Sánchez",
+                                                "Miriam Enríquez Medina"
+                                ]
+                },
+                "19": {
+                                "inv": "Familia Rodríguez Contreras",
+                                "pases": 2,
+                                "nombres": [
+                                                "Gabriel Rodríguez Navarro",
+                                                "Cendy Liliana Contreras Castañeda"
+                                ]
+                },
+                "20": {
+                                "inv": "Familia Silva García",
+                                "pases": 2,
+                                "nombres": [
+                                                "José Francisco Silva",
+                                                "Marina García Silva"
+                                ]
+                },
+                "21": {
+                                "inv": "Familia Briseño Cruz",
+                                "pases": 2,
+                                "nombres": [
+                                                "Adrián Briseño Esparza",
+                                                "Dunia Catalina Cruz Moreno"
+                                ]
+                },
+                "22": {
+                                "inv": "Familia Contreras Bravo",
+                                "pases": 2,
+                                "nombres": [
+                                                "Maricela Contreras Bravo",
+                                                "Adriana Contreras Bravo"
+                                ]
+                },
+                "23": {
+                                "inv": "Familia López Onofre",
+                                "pases": 2,
+                                "nombres": [
+                                                "Julio César López Medina",
+                                                "Jacqueline Onofre"
+                                ]
+                },
+                "24": {
+                                "inv": "Familia Sanchez Becerra",
+                                "pases": 2,
+                                "nombres": [
+                                                "Omar Eduardo Sanchez Escalera",
+                                                "Janeth Becerra Navarro"
+                                ]
+                },
+                "25": {
+                                "inv": "Familia Tejeda Esquivel",
+                                "pases": 2,
+                                "nombres": [
+                                                "Jorge Tejeda Blanco",
+                                                "Bertha Esquivel Magaña"
+                                ]
+                },
+                "26": {
+                                "inv": "Familia Esparza Munguía",
+                                "pases": 2,
+                                "nombres": [
+                                                "Óscar David Esparza Sánchez",
+                                                "Ruth Areli Munguía Vega"
+                                ]
+                },
+                "27": {
+                                "inv": "Familia Cisneros Ortega",
+                                "pases": 2,
+                                "nombres": [
+                                                "Juan Carlos Cisneros Delgado",
+                                                "Itzayana Ortega Medina"
+                                ]
+                },
+                "28": {
+                                "inv": "Familia Partida López",
+                                "pases": 2,
+                                "nombres": [
+                                                "Rafael Partida Vargas",
+                                                "Sara López Elizondo"
+                                ]
+                },
+                "29": {
+                                "inv": "Invitado - Marlon Magallón",
+                                "pases": 2,
+                                "nombres": [
+                                                "Marlon Magallón",
+                                                "Acompañante"
+                                ]
+                },
+                "30": {
+                                "inv": "Invitado - José Antonio Mendoza",
+                                "pases": 2,
+                                "nombres": [
+                                                "José Antonio Mendoza",
+                                                "Acompañante"
+                                ]
+                },
+                "31": {
+                                "inv": "Grupo - Mario Jese Puente Salas",
+                                "pases": 2,
+                                "nombres": [
+                                                "Mario Jese Puente Salas",
+                                                "Yazmin Yazareth Gutierrez Jauregui"
+                                ]
+                },
+                "32": {
+                                "inv": "Individual - José Alfredo Chávez Ordóñez",
+                                "pases": 1,
+                                "nombres": [
+                                                "José Alfredo Chávez Ordóñez"
+                                ]
+                },
+                "33": {
+                                "inv": "Grupo - Erandi Miranda",
+                                "pases": 2,
+                                "nombres": [
+                                                "Erandi Miranda",
+                                                "Paulo Guzman"
+                                ]
+                },
+                "34": {
+                                "inv": "Invitado - Luis Manuel Lepe Estrada",
+                                "pases": 2,
+                                "nombres": [
+                                                "Luis Manuel Lepe Estrada",
+                                                "Acompañante"
+                                ]
+                },
+                "35": {
+                                "inv": "Invitado - Jose Velázquez Quintana",
+                                "pases": 2,
+                                "nombres": [
+                                                "Jose Velázquez Quintana",
+                                                "Acompañante"
+                                ]
+                },
+                "36": {
+                                "inv": "Invitado - Jorge Arturo Cortes Rodríguez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Jorge Arturo Cortes Rodríguez",
+                                                "Acompañante"
+                                ]
+                },
+                "37": {
+                                "inv": "Grupo - María Guadalupe Gabriela Montes Cuesta",
+                                "pases": 2,
+                                "nombres": [
+                                                "María Guadalupe Gabriela Montes Cuesta",
+                                                "Jesús Darío Reyes Montes"
+                                ]
+                },
+                "38": {
+                                "inv": "Grupo - Antonio Núñez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Antonio Núñez",
+                                                "Maya Aguilar"
+                                ]
+                },
+                "39": {
+                                "inv": "Invitado - José Luis Flores",
+                                "pases": 2,
+                                "nombres": [
+                                                "José Luis Flores",
+                                                "Acompañante"
+                                ]
+                },
+                "40": {
+                                "inv": "Invitado - Carlos Gonzales",
+                                "pases": 2,
+                                "nombres": [
+                                                "Carlos Gonzales",
+                                                "Acompañante"
+                                ]
+                },
+                "41": {
+                                "inv": "Familia Moreno Quiles",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alejandro Moreno Madrigal",
+                                                "Blanca Estela Quiles Muñoz"
+                                ]
+                },
+                "42": {
+                                "inv": "Familia Moreno Arenas",
+                                "pases": 3,
+                                "nombres": [
+                                                "Karol Jozef Moreno Quiles",
+                                                "Verónica Arenas",
+                                                "Regina Isabella Moreno Arenas"
+                                ]
+                },
+                "43": {
+                                "inv": "Familia Carrillo Quiles",
+                                "pases": 4,
+                                "nombres": [
+                                                "Antonio Carrillo González",
+                                                "Norma Adriana Quiles Muñoz",
+                                                "Antonio Carrillo Quiles",
+                                                "Karina Montiel Rojas"
+                                ]
+                },
+                "44": {
+                                "inv": "Familia Ramírez Carrillo",
+                                "pases": 2,
+                                "nombres": [
+                                                "Mildred Samantha Carrillo Quiles",
+                                                "Cristian Ramírez Florido"
+                                ]
+                },
+                "45": {
+                                "inv": "Familia Gómez Quiles",
+                                "pases": 7,
+                                "nombres": [
+                                                "Griselda Quiles Muñoz",
+                                                "José Luis Gómez",
+                                                "Diana Gómez",
+                                                "Grey Gómez",
+                                                "Wesley Gómez",
+                                                "Azucena Gómez",
+                                                "Jorge Victoria"
+                                ]
+                },
+                "46": {
+                                "inv": "Familia Quiles Rincon",
+                                "pases": 3,
+                                "nombres": [
+                                                "Federico Quiles Muñoz",
+                                                "Leticia Rincon Puente",
+                                                "Edwin Benquer Quiles Rincon"
+                                ]
+                },
+                "47": {
+                                "inv": "Familia Parra Quiles",
+                                "pases": 3,
+                                "nombres": [
+                                                "Zaire Quiles Rincon",
+                                                "Azael Parra Rivera",
+                                                "Roman Parra Quiles"
+                                ]
+                },
+                "48": {
+                                "inv": "Familia Jiménez Quiles",
+                                "pases": 6,
+                                "nombres": [
+                                                "Yolanda Quiles Muñoz",
+                                                "Salvador Jiménez Quiles",
+                                                "Julio Jiménez Quiles",
+                                                "Rosalba Quiles Muñoz",
+                                                "Nydia Quiles Muñoz",
+                                                "Alfredo Jiménez"
+                                ]
+                },
+                "49": {
+                                "inv": "Familia Torres Jiménez",
+                                "pases": 3,
+                                "nombres": [
+                                                "Zulma Jiménez Quiles",
+                                                "César Torres",
+                                                "Jahir Torres Jiménez"
+                                ]
+                },
+                "50": {
+                                "inv": "Familia Hernández Torres",
+                                "pases": 2,
+                                "nombres": [
+                                                "Estefanía Torres Jiménez",
+                                                "Sergio Hernández"
+                                ]
+                },
+                "51": {
+                                "inv": "Familia Jiménez Herrera",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alfredo Jiménez",
+                                                "Norma Herrera"
+                                ]
+                },
+                "52": {
+                                "inv": "Familia Jiménez Villalobos",
+                                "pases": 2,
+                                "nombres": [
+                                                "César Jiménez Quiles",
+                                                "Sandra Villalobos"
+                                ]
+                },
+                "53": {
+                                "inv": "Familia Moreno León",
+                                "pases": 4,
+                                "nombres": [
+                                                "Edelmira Moreno Madrigal",
+                                                "Verónica Leon Moreno",
+                                                "Carla Leon",
+                                                "David Hernández Leon"
+                                ]
+                },
+                "54": {
+                                "inv": "Familia Fonseca Vivanco",
+                                "pases": 3,
+                                "nombres": [
+                                                "María Vivanco",
+                                                "Álvaro Fonseca",
+                                                "Cassandra Fonseca"
+                                ]
+                },
+                "55": {
+                                "inv": "Familia Tavares",
+                                "pases": 2,
+                                "nombres": [
+                                                "Teresa Tavares",
+                                                "Roadny Tavares"
+                                ]
+                },
+                "56": {
+                                "inv": "Familia Gutiérrez Moreno",
+                                "pases": 3,
+                                "nombres": [
+                                                "Francisco Moreno Madrigal",
+                                                "Ayme Moreno",
+                                                "Rafael Gutiérrez"
+                                ]
+                },
+                "57": {
+                                "inv": "Familia Chávez Moreno",
+                                "pases": 2,
+                                "nombres": [
+                                                "Maritza Moreno",
+                                                "Salvador Chavez"
+                                ]
+                },
+                "58": {
+                                "inv": "Familia López",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alma López",
+                                                "Sofía López"
+                                ]
+                },
+                "59": {
+                                "inv": "Familia Michel",
+                                "pases": 2,
+                                "nombres": [
+                                                "Joel Amador",
+                                                "Eli Michel"
+                                ]
+                },
+                "60": {
+                                "inv": "Individual - Dora Olivia Moreno Madrigal",
+                                "pases": 1,
+                                "nombres": [
+                                                "Dora Olivia Moreno Madrigal"
+                                ]
+                },
+                "61": {
+                                "inv": "Familia Moreno Rios",
+                                "pases": 4,
+                                "nombres": [
+                                                "Delia Moreno Madrigal",
+                                                "Jazmin Rios Moreno",
+                                                "Dony Rios Moreno",
+                                                "Nydia Priscila Rios Moreno"
+                                ]
+                },
+                "62": {
+                                "inv": "Familia Guerrero Rios",
+                                "pases": 2,
+                                "nombres": [
+                                                "Mildred Paola Rios Moreno",
+                                                "Abraham Guerrero"
+                                ]
+                },
+                "63": {
+                                "inv": "Familia Madrigal Cuevas",
+                                "pases": 2,
+                                "nombres": [
+                                                "Jesús Moreno Madrigal",
+                                                "Ana Luisa Cuevas"
+                                ]
+                },
+                "64": {
+                                "inv": "Individual - José Moreno Madrigal",
+                                "pases": 1,
+                                "nombres": [
+                                                "José Moreno Madrigal"
+                                ]
+                },
+                "65": {
+                                "inv": "Familia Madrigal Diaz",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alfredo Madrigal",
+                                                "Lorena Díaz"
+                                ]
+                },
+                "66": {
+                                "inv": "Familia Salas Madrigal",
+                                "pases": 2,
+                                "nombres": [
+                                                "Lorena Madrigal",
+                                                "Christian Salas"
+                                ]
+                },
+                "67": {
+                                "inv": "Familia Madrigal Ibarra",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alfredo Madrigal",
+                                                "Daniela Ibarra"
+                                ]
+                },
+                "68": {
+                                "inv": "Familia Diaz Madrigal",
+                                "pases": 4,
+                                "nombres": [
+                                                "María de Jesús Madrigal",
+                                                "Manolo Díaz",
+                                                "Dianna Lucila Diaz",
+                                                "Jacqueline Diaz"
+                                ]
+                },
+                "69": {
+                                "inv": "Individual - Rafael Madrigal",
+                                "pases": 1,
+                                "nombres": [
+                                                "Rafael Madrigal"
+                                ]
+                },
+                "70": {
+                                "inv": "Familia Arellano Nuño",
+                                "pases": 3,
+                                "nombres": [
+                                                "Eduardo Arellano Chávez",
+                                                "Lucina Nuño",
+                                                "Dayra Lucina Arellano"
+                                ]
+                },
+                "71": {
+                                "inv": "Familia Muñoz García",
+                                "pases": 3,
+                                "nombres": [
+                                                "Rosalina Muñoz Tejeda",
+                                                "Liliana Palomar Muñoz",
+                                                "Raúl García"
+                                ]
+                },
+                "72": {
+                                "inv": "Familia Fregoso Palomar",
+                                "pases": 3,
+                                "nombres": [
+                                                "Adriana Palomar Muñoz",
+                                                "Álvaro Ismael Fregoso",
+                                                "Carol Fregoso Palomar"
+                                ]
+                },
+                "73": {
+                                "inv": "Familia Palomar Sandoval",
+                                "pases": 2,
+                                "nombres": [
+                                                "Ricardo Palomar Muñoz",
+                                                "Magaly Sandoval"
+                                ]
+                },
+                "74": {
+                                "inv": "Familia Blanquet Gómez",
+                                "pases": 3,
+                                "nombres": [
+                                                "Georgina Gómez",
+                                                "Jorge Blanquet",
+                                                "Roberto Blanquet"
+                                ]
+                },
+                "75": {
+                                "inv": "Familia Sedano Blanquet",
+                                "pases": 2,
+                                "nombres": [
+                                                "Itzia Blanquet",
+                                                "Pablo Sedano"
+                                ]
+                },
+                "76": {
+                                "inv": "Familia Zepeda Gómez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Sandra Lorena Gómez",
+                                                "Paco Zepeda"
+                                ]
+                },
+                "77": {
+                                "inv": "Familia Muñoz Gaviño",
+                                "pases": 5,
+                                "nombres": [
+                                                "Aidé Muñoz",
+                                                "Ilda Muñoz",
+                                                "Jacinta Muñoz",
+                                                "Cristina Novoa",
+                                                "Arcelia Gaviño"
+                                ]
+                },
+                "78": {
+                                "inv": "Familia Gallardo",
+                                "pases": 2,
+                                "nombres": [
+                                                "Florencia Gallardo",
+                                                "Karina Gallardo"
+                                ]
+                },
+                "79": {
+                                "inv": "Familia Vargas García",
+                                "pases": 3,
+                                "nombres": [
+                                                "Irma Noemí García",
+                                                "Pepe Vargas",
+                                                "Gael Vargas"
+                                ]
+                },
+                "80": {
+                                "inv": "Familia Díaz Madrigal",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alfredo Díaz Madrigal",
+                                                "Marisa Díaz"
+                                ]
+                },
+                "81": {
+                                "inv": "Familia Madrigal",
+                                "pases": 4,
+                                "nombres": [
+                                                "Salvador Madrigal",
+                                                "Diane Madrigal",
+                                                "Emily Madrigal",
+                                                "Salvador Madrigal"
+                                ]
+                },
+                "82": {
+                                "inv": "Familia Llamas Quiles",
+                                "pases": 2,
+                                "nombres": [
+                                                "Ana Quiles",
+                                                "Salvador Llamas"
+                                ]
+                },
+                "83": {
+                                "inv": "Familia Cárdenas Sánchez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Alida Sánchez",
+                                                "Manuel Cárdenas"
+                                ]
+                },
+                "84": {
+                                "inv": "Familia Guzmán Barajas",
+                                "pases": 2,
+                                "nombres": [
+                                                "José Barajas",
+                                                "Leticia Guzmán"
+                                ]
+                },
+                "85": {
+                                "inv": "Familia Quiles Sánchez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Daniel Quiles",
+                                                "Azaid Sánchez"
+                                ]
+                },
+                "86": {
+                                "inv": "Familia Muñoz Sánchez",
+                                "pases": 2,
+                                "nombres": [
+                                                "Rigoberto Muñoz",
+                                                "Martha Sánchez"
+                                ]
+                },
+                "87": {
+                                "inv": "Individual - Mariano Muñoz",
+                                "pases": 1,
+                                "nombres": [
+                                                "Mariano Muñoz"
+                                ]
+                },
+                "88": {
+                                "inv": "Individual - Hiram Espinoza de los Monteros",
+                                "pases": 1,
+                                "nombres": [
+                                                "Hiram Espinoza de los Monteros"
+                                ]
+                },
+                "89": {
+                                "inv": "Individual - Cristina Veliz",
+                                "pases": 1,
+                                "nombres": [
+                                                "Cristina Veliz"
+                                ]
+                },
+                "90": {
+                                "inv": "Individual - Elsa Martha Gutiérrez",
+                                "pases": 1,
+                                "nombres": [
+                                                "Elsa Martha Gutiérrez"
+                                ]
+                },
+                "91": {
+                                "inv": "Familia Gutiérrez Huerta",
+                                "pases": 2,
+                                "nombres": [
+                                                "Iván Mendo",
+                                                "Elena Huerta Madrigal"
+                                ]
+                },
+                "92": {
+                                "inv": "Individual - Alberto García",
+                                "pases": 1,
+                                "nombres": [
+                                                "Alberto García"
+                                ]
+                },
+                "93": {
+                                "inv": "Individual - Carlos Luevanos",
+                                "pases": 1,
+                                "nombres": [
+                                                "Carlos Luevanos"
+                                ]
+                },
+                "94": {
+                                "inv": "Individual - Gabriela Vega Ochoa",
+                                "pases": 1,
+                                "nombres": [
+                                                "Gabriela Vega Ochoa"
+                                ]
+                },
+                "95": {
+                                "inv": "Individual - Jesús Alejandro Colazo",
+                                "pases": 1,
+                                "nombres": [
+                                                "Jesús Alejandro Colazo"
+                                ]
+                },
+                "96": {
+                                "inv": "Individual - Alicia Ibarra Enríquez",
+                                "pases": 1,
+                                "nombres": [
+                                                "Alicia Ibarra Enríquez"
+                                ]
+                },
+                "97": {
+                                "inv": "Familia Barragán Zepeda",
+                                "pases": 2,
+                                "nombres": [
+                                                "Aidé Zepeda",
+                                                "Ricardo Barragán Roque"
+                                ]
+                },
+                "98": {
+                                "inv": "Familia Romero Diaz",
+                                "pases": 2,
+                                "nombres": [
+                                                "Susana Díaz Villaseñor",
+                                                "Carlos Romero"
+                                ]
+                },
+                "99": {
+                                "inv": "Familia Tril Mercado",
+                                "pases": 2,
+                                "nombres": [
+                                                "Gabriela Mercado",
+                                                "Bryan Alberto Tril"
+                                ]
+                },
+                "100": {
+                                "inv": "Familia Marmolejo",
+                                "pases": 2,
+                                "nombres": [
+                                                "Ramiro Marmolejo",
+                                                "Acompañante"
+                                ]
+                },
+                "101": {
+                                "inv": "Familia Alvarado",
+                                "pases": 2,
+                                "nombres": [
+                                                "Miguel Alvarado",
+                                                "Acompañante"
+                                ]
+                }
+};
 
             // URL Params
             const urlParams = new URLSearchParams(window.location.search);
